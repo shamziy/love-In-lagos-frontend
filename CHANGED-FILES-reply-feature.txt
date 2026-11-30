@@ -1,0 +1,31 @@
+REPLY TO A MESSAGE: files to put in your repositories (VERSION 3: replaces the earlier lists)
+================================================================================================
+
+FRONTEND repository (GitHub Pages): upload ALL of these, they belong together
+  js/reply.js     (new file, or replace the earlier one)
+  js/app.js
+  js/connect.js
+  css/style.css
+  index.html      (every script now has ?v=reply3 so old copies can't be served)
+
+BACKEND repository (Render)
+  server.mjs      (replace)
+
+AFTER UPLOADING, do this once, or you may still be running the OLD files:
+  1. Wait 2 minutes (GitHub Pages rebuilds).
+  2. Open your site in a PRIVATE / INCOGNITO window (or hard refresh: Ctrl+Shift+R, on a phone clear the site's data).
+  3. Open any chat. You should see a small pop-up: "Tip: swipe a message to the right to reply".
+     - You see the tip  = the new code is running.  Then swipe a message to the right.
+     - You do NOT see it = the new js/reply.js is not being served. Check that the file is in the js folder of your repo
+       and that index.html is the new one (it must mention js/reply.js?v=reply3).
+  4. The app now tells you what is missing instead of doing nothing:
+       "Swipe-to-reply needs the newest js/app.js ..."      -> app.js is the old one
+       "Replies need the newest server.mjs ..."             -> the Render server is still the old one
+     If js/reply.js is missing, the chat still works normally (there is just no swipe).
+
+How to reply
+  PHONE:   swipe a message to the right past the halfway mark, let go.
+  LAPTOP:  two-finger sideways swipe on the trackpad over a message (either direction), or drag it with the mouse.
+  The X (or the Escape key) cancels. Tap the quote in a sent reply to jump to the original.
+
+If it still does nothing: tell me the device, the browser, and whether you see the tip in step 3.
